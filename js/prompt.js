@@ -1,5 +1,5 @@
 // Builds the LLM prompt and defines the expected JSON output schema.
-import { foodMenuForPrompt } from './sprites.js?v=23';
+import { foodMenuForPrompt } from './sprites.js?v=24';
 
 export const REVIEWERS = {
   reviewer2: {

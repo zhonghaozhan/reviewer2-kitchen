@@ -1,9 +1,9 @@
-import { SPRITES, INK, drawSprite, drawScene, propsForText, startMixing, preloadAssets, sceneImages, frameImages, bgForText, sceneSeed } from './sprites.js?v=23';
-import { REVIEWERS, buildPrompt, parseResult } from './prompt.js?v=23';
-import { GALLERY } from './gallery.js?v=23';
-import { houseRoast, FOOD_ZH } from './kitchen.js?v=23';
-import { runReview, fetchArxiv, normalizeArxivId, saveConfig, loadConfig, clearConfig } from './api.js?v=23';
-import { t, applyLang, getLang, setLang } from './i18n.js?v=23';
+import { SPRITES, INK, drawSprite, drawScene, propsForText, startMixing, preloadAssets, sceneImages, frameImages, bgForText, sceneSeed } from './sprites.js?v=24';
+import { REVIEWERS, buildPrompt, parseResult } from './prompt.js?v=24';
+import { GALLERY } from './gallery.js?v=24';
+import { houseRoast, FOOD_ZH } from './kitchen.js?v=24';
+import { runReview, fetchArxiv, normalizeArxivId, saveConfig, loadConfig, clearConfig } from './api.js?v=24';
+import { t, applyLang, getLang, setLang } from './i18n.js?v=24';
 
 const $ = (sel, root) => (root || document).querySelector(sel);
 const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));

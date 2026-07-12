@@ -170,19 +170,23 @@ label { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: 1px;
 }
 .sample:hover { background: var(--gold); }
 
-/* fold-out manual entry (the arXiv-failed fallback) */
+/* fold-out manual entry (the arXiv-failed fallback) — styled as an obvious
+   tappable chip, same affordance language as the "more classics" dropdown */
 details#manual-entry > summary {
   list-style: none;
   cursor: pointer;
+  display: inline-block;
   font-size: var(--fs-xs);
   text-transform: uppercase;
   letter-spacing: 1px;
-  color: var(--muted);
-  padding: 2px 0;
+  color: var(--ink);
+  background: var(--panel);
+  padding: 8px 12px;
+  box-shadow: 0 0 0 2px var(--ink), 3px 3px 0 2px var(--shadow);
 }
 details#manual-entry > summary::-webkit-details-marker { display: none; }
-details#manual-entry > summary:hover { color: var(--ink); }
-details#manual-entry[open] > summary { color: var(--ink); margin-bottom: 10px; }
+details#manual-entry > summary:hover { background: var(--gold); }
+details#manual-entry[open] > summary { background: var(--gold); margin-bottom: 12px; }
 .manual-grid { display: flex; flex-direction: column; gap: 12px; }
 
 #result:empty { display: none; }
@@ -523,6 +527,7 @@ dialog label input, dialog label select { margin-top: 8px; }
   .meter-track .seg { width: 6px; height: 10px; }
   .meter-label { font-size: 8px; }
   .result-wrap { padding-top: 12px; }
+  details#manual-entry > summary { display: block; text-align: center; font-size: var(--fs-s); padding: 11px 12px; }
   .result-actions { margin-right: 10px; }
   .result-actions .btn { flex: 1; text-align: center; padding: 12px 8px; }
   dialog#settings { width: 96vw; }
