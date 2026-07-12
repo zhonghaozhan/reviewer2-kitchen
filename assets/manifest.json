@@ -1,0 +1,61 @@
+{
+ "dishes": [
+  "boba",
+  "chocolate_cake",
+  "donut",
+  "fruitcake",
+  "hotpot",
+  "instant_noodles",
+  "lasagna",
+  "lemon_tart",
+  "molecular",
+  "mystery_stew",
+  "omakase",
+  "pourover",
+  "ramen",
+  "toast",
+  "wedding_cake"
+ ],
+ "props": [
+  "chip",
+  "flask",
+  "book",
+  "magnifier",
+  "pencil"
+ ],
+ "variants": {
+  "instant_noodles": 3,
+  "boba": 3,
+  "wedding_cake": 2,
+  "omakase": 2,
+  "mystery_stew": 2,
+  "toast": 4,
+  "hotpot": 2,
+  "ramen": 3,
+  "lasagna": 2,
+  "chocolate_cake": 2
+ },
+ "garnishes": [
+  "candle",
+  "chili",
+  "cookie",
+  "dumpling",
+  "flagpick",
+  "herb",
+  "lemon",
+  "napkin",
+  "pricetag",
+  "soy",
+  "star",
+  "salt"
+ ],
+ "backgrounds": [
+  "beach",
+  "chinese",
+  "diner",
+  "lab",
+  "library",
+  "steakhouse",
+  "workshop"
+ ]
+}

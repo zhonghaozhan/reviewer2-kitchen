@@ -1,0 +1,4 @@
+.DS_Store
+# raw generation sources (1254px originals + removebg intermediates) — the
+# deployable 500px assets live in dishes/props/garnishes/backgrounds/frames
+assets/sprite/

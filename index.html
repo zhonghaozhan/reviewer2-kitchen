@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Reviewer 2's Kitchen — what flavor is your paper?</title>
+  <meta name="description" content="Reimagine any paper as a dish of food and let a panel of mean reviewers roast it — using only food analogies. Bring your own API key; nothing touches a server." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=DotGothic16&display=swap" rel="stylesheet">
+  <!-- bump ?v= on every release — BOTH here and in every js import specifier (js/app.js, js/kitchen.js, js/prompt.js), or browsers serve stale modules -->
+  <link rel="stylesheet" href="styles.css?v=22" />
+</head>
+<body>
+  <!-- ===== HOME SCREEN ===== -->
+  <div id="screen-home" class="screen active">
+  <div class="wrap">
+    <header class="masthead">
+      <div class="brand">🍰 Reviewer <span class="r2">2</span>'s Kitchen</div>
+      <div class="masthead-right">
+        <button id="btn-lang" class="btn small">中</button>
+        <span id="byok-ui" class="masthead-right" hidden>
+        <span id="key-state" class="key-state">no key</span>
+        <button id="btn-settings" class="btn">⚙ API Key</button>
+        </span>
+      </div>
+    </header>
+
+    <div class="lede">
+      <p class="joke" data-i18n="joke">Peer review is like baking a <em class="glow g1">chocolate cake</em> and having a reviewer
+        tell you they don't like chocolate, so you should have made <em class="glow g2">lasagna</em>.</p>
+    </div>
+
+    <!-- ===== Test your own ===== -->
+    <section class="win">
+      <div class="banner" data-i18n="banner_test">Taste-test your paper</div>
+      <div class="body byo-grid">
+        <div class="arxiv-row">
+          <input id="in-arxiv" type="text" data-i18n-ph="arxiv_ph" placeholder="arXiv ID or URL (e.g. 1706.03762)" />
+          <button id="btn-test" class="btn primary" data-i18n="send">▶ Send to the kitchen</button>
+        </div>
+        <details id="manual-entry">
+          <summary data-i18n="manual_summary">▾ No arXiv ID? Paste the title + abstract</summary>
+          <div class="manual-grid">
+            <input id="in-title" type="text" data-i18n-ph="title_ph" placeholder="Paper title" />
+            <textarea id="in-abstract" rows="5" data-i18n-ph="abstract_ph" placeholder="Paste the abstract…"></textarea>
+          </div>
+        </details>
+        <div class="samples">
+          <span data-i18n="try_label">Try:</span>
+          <button class="sample" data-title="Attention Is All You Need"
+            data-abstract="The dominant sequence transduction models are based on complex recurrent or convolutional neural networks. We propose a new simple network architecture, the Transformer, based solely on attention mechanisms, dispensing with recurrence and convolutions entirely.">Transformer</button>
+          <button class="sample" data-title="A Method for Stochastic Optimization"
+            data-abstract="We introduce Adam, an algorithm for first-order gradient-based optimization of stochastic objective functions, based on adaptive estimates of lower-order moments. The method is straightforward to implement, computationally efficient, and has little memory requirement.">Adam</button>
+        </div>
+        <div id="result"></div>
+      </div>
+    </section>
+
+    <!-- ===== Your roasts ===== -->
+    <section id="history-section" hidden>
+      <div class="section-row">
+        <div class="section-head" data-i18n="your_roasts">◆ Your roasts</div>
+        <button id="btn-clear-history" class="btn ghost small" data-i18n="clear_btn">Clear</button>
+      </div>
+      <div id="history-grid" class="mini-grid"></div>
+      <details id="more-roasts">
+        <summary>▼ Earlier roasts</summary>
+        <div id="history-more-grid" class="mini-grid"></div>
+      </details>
+    </section>
+
+    <!-- ===== Classics ===== -->
+    <section>
+      <div class="section-head" data-i18n="classics">★ Rejected classics</div>
+      <div id="featured-grid" class="mini-grid"></div>
+      <details id="more-classics">
+        <summary>▼ More rejected classics</summary>
+        <div id="more-grid" class="mini-grid"></div>
+      </details>
+    </section>
+
+    <footer class="foot">
+      <p data-i18n="fictional">The reviewers are fictional. The rejections are historical.</p>
+      <p class="legal">© 2026 Zhonghao Zhan <span class="sep">|</span>
+        <a href="https://github.com/zhonghaozhan/reviewer2-kitchen" target="_blank" rel="noopener">GitHub</a> <span class="sep">|</span>
+        <a href="#" id="link-help" data-i18n="help_link">Help</a> <span class="sep">|</span>
+        <a href="#" id="link-privacy" data-i18n="privacy_link">Privacy Notice</a></p>
+    </footer>
+  </div>
+  </div>
+
+  <!-- ===== RESULT SCREEN (full-page, game-style scene change) ===== -->
+  <div id="screen-result" class="screen">
+    <div class="wrap result-wrap">
+      <div class="result-topbar">
+        <button id="btn-back" class="btn ghost" data-i18n="back_kitchen">← Back to the kitchen</button>
+      </div>
+      <div id="card-holder"></div>
+      <div class="result-actions">
+        <button id="btn-export" class="btn" data-i18n="save_png">⬇ Save PNG</button>
+        <button id="btn-share" class="btn" data-i18n="copy_link">🔗 Copy link</button>
+        <button id="btn-back2" class="btn ghost" data-i18n="back">← Back</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Settings dialog -->
+  <dialog id="settings">
+    <div class="banner" data-i18n="key_title">Your API key</div>
+    <form id="settings-form" method="dialog">
+      <p class="dlg-note" data-i18n="key_note">Stored in this browser's localStorage only. Never sent anywhere except your chosen provider.</p>
+      <label><span data-i18n="provider">Provider</span>
+        <select id="set-provider">
+          <option value="anthropic">Anthropic (Claude)</option>
+          <option value="openai">OpenAI</option>
+        </select>
+      </label>
+      <label><span data-i18n="key_label">API key</span>
+        <input id="set-key" type="password" autocomplete="off" placeholder="sk-…" />
+      </label>
+      <label><span data-i18n="model_label">Model <span class="opt">(optional)</span></span>
+        <input id="set-model" type="text" placeholder="claude-sonnet-5 (default)" />
+      </label>
+      <div class="dlg-actions">
+        <button type="button" id="set-clear" class="btn ghost" data-i18n="clear_key">Clear key</button>
+        <span class="spacer"></span>
+        <button type="button" id="set-cancel" class="btn ghost" data-i18n="cancel">Cancel</button>
+        <button type="submit" class="btn primary" data-i18n="save">Save</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- Help dialog -->
+  <dialog id="help-dialog" class="doc-dialog">
+    <div class="banner" data-i18n="help_title">Help</div>
+    <div class="doc-body" data-i18n="help_body"></div>
+    <div class="dlg-actions"><span class="spacer"></span><button class="btn dlg-close" data-i18n="close">Close</button></div>
+  </dialog>
+
+  <!-- Privacy dialog -->
+  <dialog id="privacy-dialog" class="doc-dialog">
+    <div class="banner" data-i18n="privacy_title">Privacy Notice</div>
+    <div class="doc-body" data-i18n="privacy_body"></div>
+    <div class="dlg-actions"><span class="spacer"></span><button class="btn dlg-close" data-i18n="close">Close</button></div>
+  </dialog>
+
+  <div id="toast" class="toast"></div>
+  <script type="module" src="js/app.js?v=22"></script>
+</body>
+</html>
