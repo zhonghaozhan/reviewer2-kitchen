@@ -1,10 +1,14 @@
 # 🍰 Reviewer 2's Kitchen
 
-**Live: https://zhonghaozhan.github.io/reviewer2-kitchen/**
+**Live: https://zhonghaozhan.github.io/reviewer2-kitchen/** · [中文](README.zh.md)
 
 > Peer review is like baking a chocolate cake and having a reviewer tell you they don't like
 > chocolate, so you should have made lasagna. This is a toy that reimagines any paper as a
 > **dish of food** and lets a panel of mean reviewers roast it — using only food analogies.
+
+<p align="center">
+  <img src="docs/screenshots/card-en-export.png" width="560" alt="An exported roast card: ramen in a workshop, three reviews, one busy Area Chair" />
+</p>
 
 A single-page, **fully static** site. No backend, no accounts, no database. Two things it does:
 
