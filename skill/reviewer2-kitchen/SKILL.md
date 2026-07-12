@@ -1,78 +1,101 @@
 ---
 name: reviewer2-kitchen
-description: Roast a paper the way peer reviewers do — as a dish of food. Reimagines a paper (local PDF, arXiv ID, or pasted abstract) as a food dish with a pixel-art-ready flavor profile and three mean food-analogy reviews (Reviewer 2, Reviewer 3, the Area Chair). Use when the user says "what flavor is my paper", "roast my paper", "reviewer 2 my paper", or points at a PDF and asks for the food-critic treatment.
+description: Roast a paper the way peer reviewers do — as a dish of food. Reimagines a paper (local PDF, arXiv ID, or pasted abstract) as a food dish with a flavor profile and three reviews (mean Reviewer 2, sweet Reviewer 3, a very busy Area Chair), then emits a share link that renders the full pixel-art card. Use when the user says "what flavor is my paper", "roast my paper", "reviewer 2 my paper", or points at a PDF and asks for the food-critic treatment.
 ---
 
-# Reviewer 2's Kitchen (local edition)
+# Reviewer 2's Kitchen (agent edition)
 
 Turn a paper into a dish of food and roast it with fictional-but-familiar peer reviewers.
-This runs entirely on the user's own machine + their own agent session (Claude Code, or any
-agent that supports the open Agent Skills format) — nothing is uploaded
-anywhere. It's the power-user counterpart to the static website of the same name.
+Runs entirely in the user's own agent session (Claude Code, or any agent supporting the open
+Agent Skills format) — the paper never leaves their machine. The web counterpart lives at
+https://zhonghaozhan.github.io/reviewer2-kitchen/ (its free version is keyword-based; you,
+the agent, actually read the paper — that's the upgrade).
+
+## Install
+
+Copy this directory to `~/.claude/skills/reviewer2-kitchen/` (Claude Code), or wherever your
+agent loads skills from.
 
 ## The joke
 
 Peer review is like baking a chocolate cake and having a reviewer complain they don't like
-chocolate, so you should have made lasagna. The reviewers here judge the *category* and *plating*
-of your dish, never the actual science — staying 100% inside the food metaphor.
+chocolate, so you should have made lasagna. The panel judges the *category* and *plating*
+of the dish — never the actual science — staying 100% inside the food metaphor.
 
 ## Procedure
 
-1. **Get the paper text.** In order of preference:
-   - If the user gives a **local PDF path**, read it (extract the title + abstract; the intro is
-     enough — you do not need the whole paper).
-   - If they give an **arXiv ID/URL**, fetch the abstract.
-   - If they paste a **title + abstract**, use that directly.
+1. **Get the paper text.** Local PDF path → read it (title + abstract + intro is plenty).
+   arXiv ID/URL → fetch the abstract. Pasted title+abstract → use directly.
    Never send the paper anywhere except the current model call.
 
 2. **Pick ONE food** from this fixed menu that best matches the paper's *shape*:
 
    | id | when it fits |
    |----|----|
-   | `ramen` | one deep idea, simmered a long time |
-   | `hotpot` | many modules / losses / encoders thrown together |
-   | `omakase` | elegant minimal theory, no substitutions |
+   | `ramen` | attention/long-context as the SUBJECT; one deep idea, simmered long |
+   | `hotpot` | many modules / losses / multi-modal kitchen-sink |
+   | `omakase` | elegant minimal theory, proofs, no substitutions |
    | `toast` | incremental, reliable, +0.3% over prior work |
-   | `fruitcake` | a dense 40-page survey everyone cites, nobody finishes |
-   | `mystery_stew` | opaque methods section, unclear what's inside |
+   | `fruitcake` | a dense survey everyone cites, nobody finishes |
+   | `mystery_stew` | opaque methods, emergent behavior, black boxes |
    | `wedding_cake` | over-engineered tour de force, irreproducible |
    | `molecular` | tiny, abstract, "too remote from reality" |
-   | `instant_noodles` | rushed, three-minutes-to-arXiv |
-   | `lasagna` | genuinely layered/gated and rich |
+   | `instant_noodles` | LLM/prompt/agent work, three-minutes-to-arXiv |
+   | `lasagna` | genuinely layered/deep and rich |
    | `chocolate_cake` | a solid classic contribution |
-   | `donut` | a self-referential / cyclic idea |
-   | `boba` | the whole apparatus exists to justify a few small outputs |
-   | `pourover` | filters noise, keeps signal |
-   | `lemon_tart` | deceptively simple; critics call it trivial |
+   | `donut` | cyclic/self-referential; RL loops, feedback |
+   | `boba` | embeddings/retrieval — the apparatus exists for a few pearls |
+   | `pourover` | filtering, denoising, estimation, wireless/signal |
+   | `lemon_tart` | markets, incentives, deceptively simple economics |
 
-3. **Emit ONLY this JSON** (no prose, no fences):
+3. **The panel** (this exact balance — the user should be teased, not flattened):
+   - `reviewer2` — verdict `reject`. Hell's-Kitchen mean: loves the cooking, savages the
+     CATEGORY. They wanted a different dish. ("Beautiful cooking. WRONG. DISH.")
+   - `reviewer3` — verdict `accept`. The one kind soul: genuinely warm, found real joy,
+     one loving suggestion at most.
+   - `ac` — verdict any of `reject|major revision|weak accept`. Overworked and perfunctory:
+     shorter than the reviewers, em dashes, faint LLM boilerplate, and the text MAY
+     contradict its own verdict. ("Good dish — I recommend acceptance." stamped REJECT.)
+
+4. **Emit ONLY this JSON** (no prose, no fences). Write reviews in the user's language
+   (中文 users get 机翻体中文 reviews — that's part of the joke):
 
 ```json
 {
+  "engine": "skill",
   "food": "<one id from the menu>",
-  "dish_name": "<a punny plated name for THIS paper>",
-  "flavor_profile": { "novelty": 0-100, "rigor": 0-100, "richness": 0-100, "digestibility": 0-100 },
+  "dish_name": "<a punny plated name anchored to the food, e.g. '48-Hour KV-Cache Broth Ramen'>",
+  "paper": "<the paper title>",
   "tagline": "<one-line menu description, food metaphor only>",
+  "flavor_profile": { "novelty": 0, "rigor": 0, "richness": 0, "digestibility": 0 },
   "reviews": [
-    { "reviewer": "reviewer2", "verdict": "reject|major revision|weak accept", "text": "<judges the category, e.g. 'nice cake but I don't like chocolate'>" },
-    { "reviewer": "reviewer3", "verdict": "reject|major revision|weak accept", "text": "<clearly only read the plating, not the dish>" },
-    { "reviewer": "ac", "verdict": "reject|major revision|weak accept", "text": "<splits the difference between two incompatible dishes>" }
+    { "reviewer": "reviewer2", "verdict": "reject", "text": "<...>" },
+    { "reviewer": "reviewer3", "verdict": "accept", "text": "<...>" },
+    { "reviewer": "ac", "verdict": "reject|major revision|weak accept", "text": "<...>" }
   ],
-  "meta_decision": "<the AC's final one-line dinner verdict>"
+  "meta_decision": "<the final one-line dinner verdict>"
 }
 ```
+
+   Profile values are 0–100; they render as the food-critic meters Seasoning / Doneness /
+   Portion / Aftertaste — keep the JSON keys exactly as above.
+
+5. **Render the card.** Base64url-encode the JSON and hand the user a link — it opens the
+   full pixel-art card (plated scene, HP meters, stamps) on the static site, zero upload:
+
+```bash
+python3 - <<'EOF'
+import base64, json
+card = { ... }   # the JSON from step 4
+b = base64.urlsafe_b64encode(json.dumps(card, ensure_ascii=False).encode()).decode().rstrip('=')
+print(f"https://zhonghaozhan.github.io/reviewer2-kitchen/#r={b}")
+EOF
+```
+
+   Also show the dish name, meters (as text bars), and the three reviews inline in chat.
 
 ## Rules
 
 - Stay entirely inside the food metaphor. Never reveal real critiques of the actual work.
-- Witty and cutting, never cruel about the human authors — the target is review *culture*.
-- Each review is 1–3 sentences.
-- Reviewer 2 likes the dish but not the *kind* of dish. Reviewer 3 only reacts to plating/portion.
-  The Area Chair tries to reconcile two incompatible cuisines and lands on "major revision".
-
-## Optional: render the card
-
-If the user has the website checked out, write the JSON to a file and they can drop it into the
-gallery, or feed it to `js/sprites.js`'s `drawSprite(canvas, food)` to render the pixel-art card.
-Otherwise, just present the dish name, flavor bars (as text meters), and the three reviews nicely
-formatted in chat.
+- Witty and cutting about the DISH and the PANEL — never about the human who cooked it.
+- Each review 1–3 sentences; the AC noticeably shorter.

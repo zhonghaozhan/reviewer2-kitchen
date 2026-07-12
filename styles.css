@@ -300,22 +300,21 @@ details#more-classics[open] > summary { background: var(--gold); }
 }
 
 /* reviews pop in one by one, dialogue-box style */
-.reviews .review { opacity: 0; animation: pop 0.22s steps(2) forwards; }
+.reviews .review { animation: pop 0.22s steps(2) backwards; }
 .reviews .review:nth-child(1) { animation-delay: 0.10s; }
 .reviews .review:nth-child(2) { animation-delay: 0.55s; }
 .reviews .review:nth-child(3) { animation-delay: 1.0s; }
-.card .decision { opacity: 0; animation: pop 0.22s steps(2) forwards; animation-delay: 1.45s; }
+.card .decision { animation: pop 0.22s steps(2) backwards; animation-delay: 1.45s; }
 @keyframes pop { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: none; } }
 
 /* HP segments fill one by one (delays set inline per segment) */
 .flavor .seg.on-g, .flavor .seg.on-y, .flavor .seg.on-r {
-  opacity: 0;
-  animation: segfill 0.12s steps(2) forwards;
+  animation: segfill 0.12s steps(2) backwards;
 }
 @keyframes segfill { from { opacity: 0; transform: scale(0.3); } to { opacity: 1; transform: none; } }
 
 /* verdict stamps slam down after each review appears */
-.reviews .review .verdict { opacity: 0; animation: stamp 0.22s steps(3) forwards; }
+.reviews .review .verdict { animation: stamp 0.22s steps(3) backwards; }
 .reviews .review:nth-child(1) .verdict { animation-delay: 0.32s; }
 .reviews .review:nth-child(2) .verdict { animation-delay: 0.77s; }
 .reviews .review:nth-child(3) .verdict { animation-delay: 1.22s; }
@@ -595,3 +594,9 @@ dialog label input, dialog label select { margin-top: 8px; }
 
 /* classic PRESS START arrow blink on the send button */
 #btn-test .blink { animation: blink 1s steps(2) infinite; display: inline-block; }
+
+/* respect reduced-motion: everything simply appears */
+@media (prefers-reduced-motion: reduce) {
+  .reviews .review, .card .decision, .reviews .review .verdict, .flavor .seg,
+  .joke em.glow, #btn-test .blink, .mix-label, .cooking { animation: none !important; }
+}

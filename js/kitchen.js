@@ -3,7 +3,7 @@
 // Same output schema as the LLM path, plus { engine: 'house' } so the UI can
 // offer the upgrade funnel (agent skill / self-host) afterwards.
 
-import { SPRITES, propsForText } from './sprites.js?v=22';
+import { SPRITES, propsForText } from './sprites.js?v=23';
 
 // ---------- deterministic "randomness" ----------
 function hashStr(s) {

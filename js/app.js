@@ -1,9 +1,9 @@
-import { SPRITES, INK, drawSprite, drawScene, propsForText, startMixing, preloadAssets, sceneImages, frameImages, bgForText, sceneSeed } from './sprites.js?v=22';
-import { REVIEWERS, buildPrompt, parseResult } from './prompt.js?v=22';
-import { GALLERY } from './gallery.js?v=22';
-import { houseRoast, FOOD_ZH } from './kitchen.js?v=22';
-import { runReview, fetchArxiv, normalizeArxivId, saveConfig, loadConfig, clearConfig } from './api.js?v=22';
-import { t, applyLang, getLang, setLang } from './i18n.js?v=22';
+import { SPRITES, INK, drawSprite, drawScene, propsForText, startMixing, preloadAssets, sceneImages, frameImages, bgForText, sceneSeed } from './sprites.js?v=23';
+import { REVIEWERS, buildPrompt, parseResult } from './prompt.js?v=23';
+import { GALLERY } from './gallery.js?v=23';
+import { houseRoast, FOOD_ZH } from './kitchen.js?v=23';
+import { runReview, fetchArxiv, normalizeArxivId, saveConfig, loadConfig, clearConfig } from './api.js?v=23';
+import { t, applyLang, getLang, setLang } from './i18n.js?v=23';
 
 const $ = (sel, root) => (root || document).querySelector(sel);
 const $$ = (sel, root) => Array.from((root || document).querySelectorAll(sel));
@@ -620,6 +620,7 @@ function boot() {
   if (LOCAL) reflectKeyState();
   initSamples();
   maybeOpenFromHash();
+  window.addEventListener('hashchange', maybeOpenFromHash);  // share links pasted while already on the site
   $('#btn-test').addEventListener('click', handleTest);
   $('#in-arxiv').addEventListener('keydown', (e) => { if (e.key === 'Enter') handleTest(); });
   $('#btn-settings').addEventListener('click', () => openSettings(true));
